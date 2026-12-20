@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Monitoring Pengambilan Proposal Pemagangan Dalam Negeri 2027 | LPP ENTER</title>
+  <title>Monitoring Pengambilan Proposal Pemagangan Dalam Negeri 2027</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -39,7 +39,7 @@
       .orb-3 { bottom: -80px; right: -60px; width: 240px; height: 240px; }
     }
     .neu-card {
-      background: rgba(255, 255, 255, 0.80);
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border: 1.5px solid rgba(255, 255, 255, 0.95);
       box-shadow: 0 18px 42px rgba(185, 28, 28, 0.08), inset 0 1px 0 rgba(255,255,255,1);
@@ -51,15 +51,15 @@
       box-shadow: 0 14px 32px rgba(220, 38, 38, 0.12), inset 0 1px 0 rgba(255,255,255,0.95);
     }
     .neu-stat {
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.80);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border: 1.5px solid rgba(255, 255, 255, 0.95);
       box-shadow: 6px 8px 20px rgba(185, 28, 28, 0.07), -4px -4px 12px rgba(255, 255, 255, 0.9);
     }
     .neu-logo {
-      background: linear-gradient(145deg, #ffffff, #f1f5f9);
-      box-shadow: 10px 10px 24px rgba(185, 28, 28, 0.10), -8px -8px 20px rgba(255, 255, 255, 0.95), inset 0 2px 6px rgba(255,255,255,0.9);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      box-shadow: 10px 10px 26px rgba(185, 28, 28, 0.12), -8px -8px 22px rgba(255, 255, 255, 0.95), inset 0 2px 6px rgba(255,255,255,0.95);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
     }
     .neu-input {
       background: #fff5f5; border: 1.5px solid rgba(255, 255, 255, 0.95);
@@ -70,13 +70,16 @@
       outline: none; background: #ffffff;
       box-shadow: inset 2px 2px 6px rgba(185, 28, 28, 0.08), 0 0 0 3px rgba(239, 68, 68, 0.25);
     }
+    .neu-input:disabled {
+      opacity: 0.65; cursor: not-allowed;
+    }
     .btn-back-neu {
       background: linear-gradient(145deg, #ffffff, #fff1f2);
       border: 1.5px solid rgba(254, 202, 202, 0.85);
       box-shadow: 4px 6px 14px rgba(185, 28, 28, 0.10), -4px -4px 10px rgba(255, 255, 255, 0.95);
       transition: all 0.2s ease;
     }
-    .btn-back-neu:hover {
+    .btn-back-neu:hover:not(:disabled) {
       transform: translateY(-1px);
       background: linear-gradient(145deg, #fff1f2, #ffe4e6);
     }
@@ -86,6 +89,7 @@
       transition: all 0.2s ease;
     }
     .btn-red-glow:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-red-glow:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-green-glow {
       background: linear-gradient(135deg, #22c55e 0%, #16a34a 60%, #15803d 100%);
       box-shadow: 0 10px 22px rgba(22, 163, 74, 0.28), inset 0 2px 4px rgba(255, 255, 255, 0.35);
@@ -93,10 +97,16 @@
     }
     .btn-green-glow:hover { transform: translateY(-1px); }
 
-    /* Efek Credit Akhir Film (Gulir Vertikal Halus) */
+    .brand-grad {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #991b1b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
     .credits-window {
       position: relative;
-      height: 165px;
+      height: 155px;
       overflow: hidden;
       -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
       mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
@@ -114,15 +124,21 @@
       animation-play-state: paused;
     }
     @keyframes creditsScroll {
-      0% { transform: translateY(165px); }
+      0% { transform: translateY(155px); }
       100% { transform: translateY(-100%); }
     }
 
     @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.9) translateY(8px); }
+      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .animate-pop { animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-pop { animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes spinFast {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .is-spinning { animation: spinFast 0.8s linear infinite; }
   </style>
 </head>
 <body class="min-h-screen text-slate-800 relative">
@@ -131,38 +147,54 @@
   <div class="orb-2"></div>
   <div class="orb-3"></div>
 
-  <div id="app-container" class="relative z-10 w-full max-w-5xl mx-auto p-3.5 sm:p-6 min-h-screen flex flex-col justify-center">
+  <div id="app-container" class="relative z-10 w-full max-w-6xl mx-auto p-3.5 sm:p-6 min-h-screen flex flex-col justify-center">
 
     <!-- 1. HALAMAN LOGIN -->
-    <div id="view-login" class="w-full max-w-md mx-auto py-4 sm:py-6">
-      <div class="text-center mb-5">
-        <div class="neu-logo w-20 h-20 sm:w-24 sm:h-24 rounded-3xl mx-auto mb-5 flex items-center justify-center">
-          <svg class="w-10 h-10 sm:w-12 sm:h-12" viewBox="0 0 64 64" fill="none">
-            <defs>
-              <linearGradient id="redGrad1" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#f87171"/>
-                <stop offset="50%" stop-color="#dc2626"/>
-                <stop offset="100%" stop-color="#991b1b"/>
-              </linearGradient>
-              <linearGradient id="redGrad2" x1="20" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#fecaca"/>
-                <stop offset="100%" stop-color="#ef4444"/>
-              </linearGradient>
-            </defs>
-            <path d="M22 14C28 22 16 32 28 46C34 38 38 30 22 14Z" fill="url(#redGrad1)"/>
-            <path d="M32 10C40 20 26 32 36 50C44 40 48 26 32 10Z" fill="url(#redGrad1)" opacity="0.9"/>
-            <path d="M42 18C48 26 38 36 44 46C50 40 52 28 42 18Z" fill="url(#redGrad2)"/>
+    <div id="view-login" class="w-full max-w-md mx-auto py-3 sm:py-5">
+      <div class="flex justify-end mb-3">
+        <button id="btn-open-admin" onclick="bukaModalAdmin()"
+          class="btn-back-neu inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-bold text-red-700">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
           </svg>
+          <span>Admin</span>
+        </button>
+      </div>
+
+      <div class="text-center mb-5">
+        <div class="neu-logo inline-flex flex-col items-center justify-center rounded-3xl px-6 py-4 mx-auto mb-4">
+          <div class="flex items-center gap-2">
+            <svg class="w-7 h-7 shrink-0" viewBox="0 0 64 64" fill="none">
+              <defs>
+                <linearGradient id="redGrad1" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f87171"/>
+                  <stop offset="50%" stop-color="#dc2626"/>
+                  <stop offset="100%" stop-color="#991b1b"/>
+                </linearGradient>
+                <linearGradient id="redGrad2" x1="20" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fecaca"/>
+                  <stop offset="100%" stop-color="#ef4444"/>
+                </linearGradient>
+              </defs>
+              <path d="M22 14C28 22 16 32 28 46C34 38 38 30 22 14Z" fill="url(#redGrad1)"/>
+              <path d="M32 10C40 20 26 32 36 50C44 40 48 26 32 10Z" fill="url(#redGrad1)" opacity="0.9"/>
+              <path d="M42 18C48 26 38 36 44 46C50 40 52 28 42 18Z" fill="url(#redGrad2)"/>
+            </svg>
+            <span class="brand-grad text-2xl sm:text-3xl font-extrabold tracking-tight leading-none">ENTER</span>
+          </div>
+          <div class="mt-1.5 px-3 py-0.5 rounded-full bg-red-600 text-white text-[10px] sm:text-[11px] font-extrabold tracking-[0.22em] uppercase shadow-sm">
+            MAGANG 2027
+          </div>
         </div>
+
         <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight leading-snug px-1">
-          Monitoring Pengambilan Proposal Pemagangan Dalam Negeri 2027 <span class="text-red-600">| LPP ENTER</span>
+          Monitoring Pengambilan Proposal Pemagangan Dalam Negeri 2027
         </h1>
-        <p class="text-[11px] font-medium text-slate-500 tracking-[0.16em] uppercase mt-2">
-          Masuk untuk cek proposal magang
+        <p class="text-[11px] font-medium text-slate-500 tracking-[0.14em] uppercase mt-1.5">
+          Pilih kelas &amp; nama untuk masuk
         </p>
       </div>
 
-      <!-- Ringkasan Jumlah Proposal -->
       <div class="mb-5">
         <div class="grid grid-cols-3 gap-2.5">
           <div class="neu-stat rounded-2xl py-3 px-2 text-center">
@@ -187,32 +219,85 @@
         </div>
       </div>
 
-      <!-- Form Login -->
-      <form onsubmit="handleLogin(event)" class="space-y-3.5">
-        <div class="relative">
-          <span class="absolute inset-y-0 left-5 flex items-center text-red-400">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-            </svg>
-          </span>
-          <input type="text" id="input-nama" required placeholder="Ketik Nama Lengkap Anda"
-            class="neu-input w-full pl-12 pr-5 py-3.5 rounded-full text-sm font-medium text-slate-800 placeholder-slate-400 uppercase">
-        </div>
+      <div class="neu-card rounded-3xl p-4 sm:p-5">
+        <form onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
+          <div>
+            <label for="login-kelas" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1 ml-2">1. Pilih Kelas</label>
+            <div class="relative">
+              <select id="login-kelas" onchange="onKelasChange()" required disabled
+                class="neu-input appearance-none w-full pl-4 pr-10 py-3.5 rounded-full text-base sm:text-sm font-semibold text-slate-800">
+                <option value="">Memuat daftar kelas...</option>
+              </select>
+              <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-red-500">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                </svg>
+              </span>
+            </div>
+          </div>
 
-        <button type="submit" id="btn-login"
-          class="btn-red-glow w-full text-white font-bold py-3.5 px-6 rounded-full flex items-center justify-between text-base">
-          <span class="w-7"></span>
-          <span id="btn-login-text">Masuk</span>
-          <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
-            </svg>
-          </span>
-        </button>
-      </form>
+          <div>
+            <label for="login-nama" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1 ml-2">2. Pilih Nama Lengkap</label>
+            <div class="relative">
+              <select id="login-nama" onchange="onNamaChange()" required disabled
+                class="neu-input appearance-none w-full pl-4 pr-10 py-3.5 rounded-full text-base sm:text-sm font-semibold text-slate-800">
+                <option value="">Pilih kelas terlebih dahulu</option>
+              </select>
+              <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-red-500">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                </svg>
+              </span>
+            </div>
+          </div>
 
-      <!-- Credit Daftar Perusahaan yang Sudah Diambil -->
-      <div class="neu-card rounded-3xl mt-6 p-4">
+          <div id="section-hp-baru" class="hidden space-y-3 pt-1">
+            <div class="p-3 rounded-2xl bg-amber-50/90 border border-amber-200 text-amber-800 text-[11px] leading-relaxed">
+              <strong>Login Pertama:</strong> Masukkan nomor WhatsApp aktif terbaru Anda 2 kali untuk mencegah salah ketik. Nomor ini akan disimpan untuk pembaruan data &amp; koordinasi proposal.
+            </div>
+            <div>
+              <label for="input-hp-baru" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1 ml-2">3. Nomor HP / WhatsApp Terbaru</label>
+              <input type="tel" id="input-hp-baru" inputmode="numeric" oninput="cekKecocokanHpBaru()"
+                placeholder="Contoh: 081234567890"
+                class="neu-input w-full px-4 py-3.5 rounded-full text-base sm:text-sm font-semibold text-slate-800 placeholder-slate-400">
+            </div>
+            <div>
+              <label for="input-hp-ulangi" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1 ml-2">Ulangi Nomor HP / WhatsApp</label>
+              <input type="tel" id="input-hp-ulangi" inputmode="numeric" oninput="cekKecocokanHpBaru()"
+                placeholder="Ketik ulang nomor di atas"
+                class="neu-input w-full px-4 py-3.5 rounded-full text-base sm:text-sm font-semibold text-slate-800 placeholder-slate-400">
+              <p id="hp-match-hint" class="hidden text-[11px] font-bold mt-1.5 ml-2"></p>
+            </div>
+          </div>
+
+          <div id="section-hp-verif" class="hidden space-y-2.5 pt-1">
+            <div class="p-3 rounded-2xl bg-emerald-50/90 border border-emerald-200 text-emerald-800 text-[11px] leading-relaxed">
+              <strong>Selamat datang kembali!</strong> Nomor HP Anda sudah terdaftar. Masukkan <strong>4 digit terakhir</strong> nomor HP/WA Anda untuk masuk.
+            </div>
+            <div>
+              <label for="input-hp-last4" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1 ml-2">3. 4 Digit Terakhir No. HP/WA</label>
+              <input type="tel" id="input-hp-last4" inputmode="numeric" maxlength="4"
+                oninput="this.value = this.value.replace(/[^0-9]/g,'').slice(0,4)"
+                placeholder="Contoh: 7890"
+                class="neu-input w-full px-4 py-3.5 rounded-full text-base sm:text-sm font-extrabold tracking-[0.35em] text-center text-slate-800 placeholder-slate-400 placeholder:tracking-normal placeholder:font-medium">
+              <p class="text-[10px] text-slate-500 text-center mt-1.5">Lupa nomor yang terdaftar? Hubungi Admin.</p>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-login" disabled
+            class="btn-red-glow w-full text-white font-bold py-3.5 px-6 rounded-full flex items-center justify-between text-base mt-1">
+            <span class="w-7"></span>
+            <span id="btn-login-text">Masuk</span>
+            <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+              </svg>
+            </span>
+          </button>
+        </form>
+      </div>
+
+      <div class="neu-card rounded-3xl mt-5 p-4">
         <div class="flex items-center justify-center gap-2 mb-2">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <span class="text-[10px] font-bold tracking-[0.18em] uppercase text-slate-600">
@@ -230,19 +315,15 @@
         <p class="text-center text-[10px] text-slate-400 mt-1.5">Tahan / arahkan kursor untuk menjeda daftar</p>
       </div>
 
-      <div class="mt-6 flex items-center gap-3 text-slate-400">
+      <div class="mt-5 flex items-center gap-3 text-slate-400">
         <div class="h-px bg-red-200/80 flex-1"></div>
         <span class="text-[10px] font-semibold tracking-[0.22em] uppercase">LPP ENTER</span>
         <div class="h-px bg-red-200/80 flex-1"></div>
       </div>
-      <p class="text-center text-[10px] font-medium tracking-[0.2em] text-slate-400 uppercase mt-2">
-        Monitoring &bull; Proposal &bull; Magang
-      </p>
     </div>
 
     <!-- 2. HALAMAN DAFTAR PESERTA 1 KELAS -->
     <div id="view-list" class="hidden w-full py-2 sm:py-4">
-      <!-- Header User -->
       <div class="neu-card rounded-3xl p-4 sm:p-5 mb-4">
         <div class="flex items-start justify-between gap-3">
           <div class="flex items-start gap-3 min-w-0">
@@ -257,24 +338,33 @@
               <div class="inline-block mt-1.5 px-2.5 py-1 rounded-xl bg-red-100/90 text-red-700 text-[10px] sm:text-[11px] font-bold tracking-wide leading-tight break-words">
                 KELAS: <span id="user-kelas"></span>
               </div>
+              <div id="list-last-updated" class="text-[10px] text-slate-400 font-medium mt-1.5 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span>Memuat...</span>
+              </div>
             </div>
           </div>
-          <button onclick="logout()" class="btn-back-neu text-[11px] sm:text-xs font-bold px-3.5 py-2 rounded-full text-red-600 shrink-0">
-            Keluar
-          </button>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-refresh-list" onclick="refreshPesertaManual()" title="Refresh Data"
+              class="btn-back-neu w-9 h-9 rounded-full flex items-center justify-center text-red-600">
+              <svg id="icon-refresh-list" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
+              </svg>
+            </button>
+            <button onclick="logout()" class="btn-back-neu text-[11px] sm:text-xs font-bold px-3.5 py-2 rounded-full text-red-600">
+              Keluar
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- Keterangan Jumlah Peserta -->
       <div class="flex items-center justify-between px-1 mb-2.5">
         <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Daftar Peserta Sekelas</h2>
         <span id="total-peserta" class="text-[11px] font-semibold text-red-600 bg-white/80 px-2.5 py-0.5 rounded-full border border-red-100"></span>
       </div>
 
-      <!-- TAMPILAN MOBILE: KARTU -->
-      <div id="card-list" class="md:hidden space-y-3 pb-4"></div>
+      <div id="card-list" class="md:hidden space-y-3 pb-6"></div>
 
-      <!-- TAMPILAN TABLET & LAPTOP: TABEL -->
       <div class="hidden md:block neu-card rounded-3xl overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-sm">
@@ -293,7 +383,7 @@
       </div>
     </div>
 
-    <!-- 3. HALAMAN FORM PENGAMBILAN -->
+    <!-- 3. HALAMAN KONFIRMASI PENGAMBILAN -->
     <div id="view-ambil" class="hidden max-w-lg mx-auto w-full py-2">
       <div class="neu-card rounded-3xl p-5 sm:p-7">
         <button onclick="showView('list')" class="btn-back-neu text-xs font-bold text-red-600 px-3.5 py-2 rounded-full mb-5 inline-flex items-center gap-2">
@@ -305,33 +395,56 @@
           <span>Kembali ke Daftar Kelas</span>
         </button>
 
-        <h2 class="text-xl font-extrabold text-slate-900 mb-1">Form Pengambilan</h2>
-        <p class="text-xs text-slate-500 mb-4">Lengkapi data pengambil proposal magang terbaru.</p>
+        <h2 class="text-xl font-extrabold text-slate-900 mb-1">Konfirmasi Pengambilan</h2>
+        <p class="text-xs text-slate-500 mb-4">Pastikan data diri dan perusahaan di bawah sudah benar sebelum mengonfirmasi.</p>
 
         <div class="mb-4 p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 text-amber-800 text-xs leading-relaxed">
           <strong>Info Penting:</strong> Pengambilan ini otomatis menandai status <strong>SUDAH DIAMBIL</strong> untuk seluruh peserta lain (termasuk lintas kelas) yang berada di perusahaan yang sama.
         </div>
 
-        <div class="mb-5 p-4 bg-white/75 rounded-2xl border border-red-100 text-sm">
-          <div class="text-[11px] uppercase tracking-wider font-semibold text-red-500">Perusahaan</div>
-          <div id="ambil-perusahaan" class="font-bold text-slate-900 mt-0.5 break-words"></div>
-          <div id="ambil-alamat" class="text-xs text-slate-500 mt-1 break-words leading-relaxed"></div>
+        <div class="bg-white/80 rounded-2xl border border-red-100 p-4 sm:p-5 space-y-3.5 text-sm mb-4">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider font-semibold text-red-500">Perusahaan</div>
+            <div id="ambil-perusahaan" class="font-extrabold text-slate-900 mt-0.5 break-words"></div>
+            <div id="ambil-alamat" class="text-xs text-slate-500 mt-1 break-words leading-relaxed"></div>
+          </div>
+          <div class="h-px bg-red-100/80"></div>
+          <div>
+            <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Nama Lengkap Pengambil</div>
+            <div id="ambil-nama-display" class="font-bold text-slate-900 mt-0.5 break-words"></div>
+          </div>
+          <div>
+            <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Kelas</div>
+            <div class="mt-1">
+              <span id="ambil-kelas-display" class="inline-block px-2.5 py-1 rounded-xl bg-red-100/90 text-red-700 text-xs font-bold leading-tight break-words">-</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">No. WhatsApp yang Bisa Dihubungi</div>
+            <div id="ambil-wa-display" class="font-extrabold text-emerald-600 text-base mt-0.5"></div>
+          </div>
         </div>
 
-        <form onsubmit="handleSimpanAmbil(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 ml-2">Nama Pengambil</label>
-            <input type="text" id="ambil-nama" required class="neu-input w-full px-5 py-3.5 rounded-full text-sm font-medium text-slate-800">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 ml-2">No. WhatsApp Terbaru <span class="text-red-500">*</span></label>
-            <input type="tel" id="ambil-wa" required placeholder="Contoh: 081234567890" class="neu-input w-full px-5 py-3.5 rounded-full text-sm font-medium text-slate-800 placeholder-slate-400">
-            <p class="text-[11px] text-slate-500 mt-1.5 ml-2">Wajib isi nomor aktif terbaru agar mudah dihubungi rekan lain.</p>
-          </div>
-          <button type="submit" id="btn-simpan-ambil" class="btn-red-glow w-full text-white font-bold py-3.5 rounded-full text-sm mt-2">
-            Konfirmasi &amp; Simpan
+        <div class="mb-5">
+          <button type="button" id="btn-toggle-override-wa" onclick="toggleOverrideWa()"
+            class="text-[11px] font-bold text-red-600 hover:underline ml-1">
+            Nomor WhatsApp yang bisa dihubungi berbeda? Klik di sini
           </button>
-        </form>
+          <div id="override-wa-wrap" class="hidden mt-3 p-3.5 rounded-2xl bg-red-50/70 border border-red-100 space-y-2.5">
+            <input type="tel" id="override-wa-1" inputmode="numeric" oninput="cekKecocokanOverrideWa()"
+              placeholder="Nomor WA pengganti (cth: 081234567890)"
+              class="neu-input w-full px-4 py-3 rounded-full text-base sm:text-sm font-semibold text-slate-800 placeholder-slate-400">
+            <input type="tel" id="override-wa-2" inputmode="numeric" oninput="cekKecocokanOverrideWa()"
+              placeholder="Ulangi nomor WA pengganti"
+              class="neu-input w-full px-4 py-3 rounded-full text-base sm:text-sm font-semibold text-slate-800 placeholder-slate-400">
+            <p id="override-wa-hint" class="hidden text-[11px] font-bold ml-2"></p>
+          </div>
+        </div>
+
+        <button type="button" id="btn-simpan-ambil" onclick="handleSimpanAmbil()"
+          class="btn-red-glow w-full text-white font-bold py-3.5 rounded-full text-sm">
+          Ya, Konfirmasi Sudah Diambil
+        </button>
       </div>
     </div>
 
@@ -350,7 +463,7 @@
         <h2 class="text-xl font-extrabold text-slate-900 mb-1">Data Pengambil</h2>
         <p class="text-xs text-slate-500 mb-5">Proposal untuk perusahaan ini sudah diambil oleh rekan berikut:</p>
 
-        <div class="bg-white/75 rounded-2xl border border-red-100 p-4 sm:p-5 space-y-3.5 text-sm mb-6">
+        <div class="bg-white/75 rounded-2xl border border-red-100 p-4 sm:p-5 space-y-3.5 text-sm mb-5">
           <div>
             <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Nama Perusahaan</div>
             <div id="hub-perusahaan" class="font-bold text-slate-900 mt-0.5 break-words"></div>
@@ -373,6 +486,11 @@
             <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">No. WhatsApp Pengambil</div>
             <div id="hub-wa" class="font-extrabold text-emerald-600 text-base mt-0.5"></div>
           </div>
+          <div id="hub-kontak-badge" class="hidden pt-1">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
+              &#10003; Anda sudah menghubungi via WA
+            </span>
+          </div>
         </div>
 
         <button onclick="klikChatWA()" class="btn-green-glow w-full text-white font-bold py-3.5 px-6 rounded-full flex items-center justify-between text-sm">
@@ -388,38 +506,244 @@
       </div>
     </div>
 
+    <!-- 5. HALAMAN PANEL ADMIN -->
+    <div id="view-admin" class="hidden w-full py-2 sm:py-4">
+      <div class="neu-card rounded-3xl p-4 sm:p-5 mb-4">
+        <div class="flex items-start sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold tracking-widest uppercase">ADMIN</span>
+              <h1 class="text-base sm:text-xl font-extrabold text-slate-900">Monitoring Pengambilan Proposal</h1>
+            </div>
+            <div id="admin-last-updated" class="text-[11px] text-slate-500 font-medium mt-1 flex items-center gap-1.5 flex-wrap">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Auto-refresh aktif (25 dtk)</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-refresh-admin" onclick="refreshAdminManual()" title="Refresh Data"
+              class="btn-back-neu w-9 h-9 rounded-full flex items-center justify-center text-red-600">
+              <svg id="icon-refresh-admin" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
+              </svg>
+            </button>
+            <button onclick="adminLogout()" class="btn-back-neu text-[11px] sm:text-xs font-bold px-3.5 py-2 rounded-full text-red-600">
+              Keluar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 mb-4">
+        <div class="neu-stat rounded-2xl p-3.5 sm:p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Total Perusahaan</div>
+          <div id="adm-stat-total" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">-</div>
+          <div id="adm-stat-hp-sub" class="text-[10px] font-medium text-slate-400 mt-1">Update HP: -</div>
+        </div>
+        <div class="neu-stat rounded-2xl p-3.5 sm:p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Sudah Diambil</div>
+          <div id="adm-stat-sudah" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">-</div>
+          <div class="text-[10px] font-medium text-emerald-600/80 mt-1">Siap dikoordinasikan</div>
+        </div>
+        <div class="neu-stat rounded-2xl p-3.5 sm:p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-red-700">Belum Diambil</div>
+          <div id="adm-stat-belum" class="text-2xl sm:text-3xl font-extrabold text-red-600 mt-1">-</div>
+          <div class="text-[10px] font-medium text-red-500/80 mt-1">Menunggu perwakilan</div>
+        </div>
+        <div class="neu-stat rounded-2xl p-3.5 sm:p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-blue-700">Sudah Menghubungi</div>
+          <div id="adm-stat-kontak" class="text-2xl sm:text-3xl font-extrabold text-blue-600 mt-1">-</div>
+          <div id="adm-stat-kontak-sub" class="text-[10px] font-medium text-slate-400 mt-1">Total log: -</div>
+        </div>
+      </div>
+
+      <div class="neu-card rounded-3xl p-3.5 sm:p-4 mb-4 space-y-3">
+        <div class="flex flex-wrap gap-2">
+          <button id="adm-tab-sudah" onclick="setAdminTab('sudah')" class="px-3.5 py-2 rounded-full text-xs font-bold transition">Sudah Diambil</button>
+          <button id="adm-tab-belum" onclick="setAdminTab('belum')" class="px-3.5 py-2 rounded-full text-xs font-bold transition">Belum Diambil</button>
+          <button id="adm-tab-semua" onclick="setAdminTab('semua')" class="px-3.5 py-2 rounded-full text-xs font-bold transition">Semua</button>
+          <button id="adm-tab-log" onclick="setAdminTab('log')" class="px-3.5 py-2 rounded-full text-xs font-bold transition">Riwayat Kontak</button>
+        </div>
+
+        <div id="adm-filter-bar" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="sm:col-span-2 relative">
+            <span class="absolute inset-y-0 left-4 flex items-center text-red-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+              </svg>
+            </span>
+            <input type="text" id="adm-search" oninput="renderAdminList()" placeholder="Cari perusahaan, pengambil, peserta, atau kelas..."
+              class="neu-input w-full pl-10 pr-4 py-2.5 rounded-full text-sm font-medium text-slate-800 placeholder-slate-400">
+          </div>
+          <div class="relative">
+            <select id="adm-kelas-filter" onchange="renderAdminList()"
+              class="neu-input appearance-none w-full pl-4 pr-9 py-2.5 rounded-full text-sm font-semibold text-slate-800">
+              <option value="">Semua Kelas</option>
+            </select>
+            <span class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-red-500">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between px-1 mb-2.5">
+        <span id="adm-count-info" class="text-xs font-bold uppercase tracking-wider text-slate-500"></span>
+      </div>
+
+      <div id="adm-list-container" class="space-y-3.5 pb-8"></div>
+    </div>
+
   </div>
 
-  <!-- MODAL NOTIFIKASI CUSTOM -->
-  <div id="custom-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/35 backdrop-blur-sm">
+  <!-- MODAL PIN ADMIN -->
+  <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+    <div class="neu-card animate-pop w-full max-w-sm rounded-3xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 leading-none">Akses Admin</h3>
+            <p class="text-[11px] text-slate-500 mt-1">Masukkan PIN untuk monitoring</p>
+          </div>
+        </div>
+        <button onclick="tutupModalAdmin()" class="w-8 h-8 rounded-full bg-red-50 text-red-600 hover:bg-red-100 flex items-center justify-center font-bold">&times;</button>
+      </div>
+
+      <div id="admin-pin-error" class="hidden mb-3 p-3 rounded-2xl bg-red-50 text-red-700 text-xs font-semibold border border-red-200"></div>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div class="relative">
+          <input type="password" id="admin-pin-input" required placeholder="Masukkan PIN Admin"
+            class="neu-input w-full pl-4 pr-11 py-3.5 rounded-full text-base sm:text-sm font-semibold text-slate-800 placeholder-slate-400">
+          <button type="button" onclick="togglePinEye()" class="absolute inset-y-0 right-3.5 flex items-center text-slate-400 hover:text-red-500">
+            <svg id="admin-pin-eye" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </button>
+        </div>
+        <button type="submit" id="btn-submit-admin-pin" class="btn-red-glow w-full text-white font-bold py-3 rounded-full text-sm">
+          Masuk Panel Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL NOTIFIKASI & KONFIRMASI CUSTOM -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
     <div class="neu-card animate-pop w-full max-w-sm rounded-3xl p-6 text-center">
-      <div id="modal-icon-wrap" class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center shadow-inner">
+      <div id="modal-icon-wrap" class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center">
         <svg id="modal-icon-success" class="w-9 h-9 text-emerald-600 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
         </svg>
         <svg id="modal-icon-error" class="w-9 h-9 text-red-600 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
         </svg>
+        <svg id="modal-icon-confirm" class="w-9 h-9 text-amber-600 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/>
+        </svg>
       </div>
       <h3 id="modal-title" class="text-xl font-extrabold text-slate-900 mb-2"></h3>
-      <p id="modal-message" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
-      <button id="modal-btn" onclick="tutupModal()" class="btn-red-glow w-full text-white font-bold py-3 rounded-full text-sm">OK, Mengerti!</button>
+      <p id="modal-message" class="text-sm text-slate-600 leading-relaxed mb-4"></p>
+      <div id="modal-detail-box" class="hidden text-left bg-white/80 rounded-2xl border border-red-100 p-3.5 text-xs space-y-1.5 mb-5"></div>
+      <div id="modal-actions" class="flex gap-2.5">
+        <button id="modal-btn-cancel" onclick="tutupModal(false)" class="hidden flex-1 btn-back-neu text-red-600 font-bold py-3 rounded-full text-sm">Batal</button>
+        <button id="modal-btn-ok" onclick="tutupModal(true)" class="flex-1 btn-red-glow text-white font-bold py-3 rounded-full text-sm">OK</button>
+      </div>
     </div>
   </div>
 
-  <script>
-    // URL Web App Google Apps Script API
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyzK9sigMWdI-qsyIWJ36vtWBwVQsTiNnYK9bywZVJP6dKz0vYL_V8S6ZCPeeGdQ4OO3A/exec';
+  <!-- TOAST MINI -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-semibold shadow-xl backdrop-blur-sm">
+    <span id="toast-text"></span>
+  </div>
 
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyzK9sigMWdI-qsyIWJ36vtWBwVQsTiNnYK9bywZVJP6dKz0vYL_V8S6ZCPeeGdQ4OO3A/exec';
+    const STORAGE_KEY = 'enter_magang_session_v2';
+
+    // Interval auto-refresh & jeda visibilitychange agar server tetap enteng
+    const POLL_MS_ADMIN = 25000;               // Admin: 25 detik
+    const POLL_MS_LOGIN = 90000;               // Halaman login: 90 detik
+    const POLL_MS_PESERTA = 120000;            // Peserta: 2 menit
+    const VISIBILITY_COOLDOWN_ADMIN = 15000;   // Minimal 15 dtk antar refresh saat balik tab
+    const VISIBILITY_COOLDOWN_PESERTA = 45000; // Minimal 45 dtk antar refresh saat balik dari WA
+
+    let initCache = { kelasList: [], pesertaByKelas: {} };
+    let selectedLoginOption = null;
+    let currentView = 'login';
     let currentUser = null;
     let listData = [];
     let selectedItem = null;
-    let modalCallback = null;
+    let adminToken = null;
+    let adminData = null;
+    let adminTab = 'sudah';
+
+    let lastCreditsSig = '';
+    let lastPesertaSig = '';
+    let lastAdminSig = '';
+    let pollTimer = null;
+    let isPolling = false;
+    let lastFetchTime = { login: 0, peserta: 0, admin: 0 };
+    let overrideWaOpen = false;
+    let toastTimer = null;
+
+    let modalOnConfirm = null;
+    let modalOnCancel = null;
+
+    // === UTILITAS ===
 
     function escHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[s]));
+    }
+
+    function normalizeDigits(v) {
+      return String(v || '').replace(/[^0-9]/g, '');
+    }
+
+    function formatWA(nomor) {
+      let clean = normalizeDigits(nomor);
+      if (!clean) return '';
+      if (clean.startsWith('0')) clean = '62' + clean.substring(1);
+      else if (clean.startsWith('8')) clean = '62' + clean;
+      return clean;
+    }
+
+    function formatDisplayHP(nomor) {
+      let clean = normalizeDigits(nomor);
+      if (!clean) return '';
+      if (clean.startsWith('62')) return '0' + clean.substring(2);
+      if (clean.startsWith('8')) return '0' + clean;
+      return clean;
+    }
+
+    function isValidWA(raw) {
+      const wa = formatWA(raw);
+      return wa.startsWith('628') && wa.length >= 10 && wa.length <= 16;
+    }
+
+    function jamSekarang() {
+      const d = new Date();
+      return [d.getHours(), d.getMinutes(), d.getSeconds()]
+        .map(n => String(n).padStart(2, '0'))
+        .join(':');
+    }
+
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = text;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
     }
 
     async function callAPI(payload) {
@@ -431,14 +755,143 @@
       return await res.json();
     }
 
-    // Muat statistik proposal & daftar credit perusahaan saat halaman login dibuka
-    async function loadStatistik() {
+    // === PENYIMPANAN SESI ===
+
+    function saveSession(obj) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (e) {}
+    }
+
+    function loadSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function clearSession() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    }
+
+    function updateSavedView(view, extraPerusahaan) {
+      const s = loadSession();
+      if (!s) return;
+      s.lastView = view;
+      if (extraPerusahaan !== undefined) s.selectedPerusahaan = extraPerusahaan;
+      saveSession(s);
+    }
+
+    // === MODAL CUSTOM ===
+
+    function tampilkanModal(tipe, judul, pesan, opts) {
+      const options = opts || {};
+      const modal = document.getElementById('custom-modal');
+      const iconWrap = document.getElementById('modal-icon-wrap');
+      const iOk = document.getElementById('modal-icon-success');
+      const iErr = document.getElementById('modal-icon-error');
+      const iCfm = document.getElementById('modal-icon-confirm');
+      const detailBox = document.getElementById('modal-detail-box');
+      const btnCancel = document.getElementById('modal-btn-cancel');
+      const btnOk = document.getElementById('modal-btn-ok');
+
+      document.getElementById('modal-title').textContent = judul;
+      document.getElementById('modal-message').textContent = pesan;
+      iOk.classList.add('hidden');
+      iErr.classList.add('hidden');
+      iCfm.classList.add('hidden');
+
+      if (options.detailHtml) {
+        detailBox.innerHTML = options.detailHtml;
+        detailBox.classList.remove('hidden');
+      } else {
+        detailBox.innerHTML = '';
+        detailBox.classList.add('hidden');
+      }
+
+      if (tipe === 'success') {
+        iconWrap.className = 'w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-emerald-100 border border-emerald-200';
+        iOk.classList.remove('hidden');
+        btnCancel.classList.add('hidden');
+        btnOk.textContent = options.okText || 'Oke, Siap!';
+      } else if (tipe === 'confirm') {
+        iconWrap.className = 'w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-amber-100 border border-amber-200';
+        iCfm.classList.remove('hidden');
+        btnCancel.classList.remove('hidden');
+        btnCancel.textContent = options.cancelText || 'Ubah';
+        btnOk.textContent = options.okText || 'Ya, Lanjutkan';
+      } else {
+        iconWrap.className = 'w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-red-100 border border-red-200';
+        iErr.classList.remove('hidden');
+        btnCancel.classList.add('hidden');
+        btnOk.textContent = options.okText || 'Coba Lagi';
+      }
+
+      modalOnConfirm = options.onConfirm || null;
+      modalOnCancel = options.onCancel || null;
+      modal.classList.remove('hidden');
+    }
+
+    function tutupModal(isConfirmed) {
+      document.getElementById('custom-modal').classList.add('hidden');
+      const cbOk = modalOnConfirm;
+      const cbCancel = modalOnCancel;
+      modalOnConfirm = null;
+      modalOnCancel = null;
+      if (isConfirmed && typeof cbOk === 'function') cbOk();
+      if (!isConfirmed && typeof cbCancel === 'function') cbCancel();
+    }
+
+    // === NAVIGASI HALAMAN & JADWAL POLLING DINAMIS ===
+
+    function getCurrentPollInterval() {
+      if (currentView === 'admin') return POLL_MS_ADMIN;
+      if (currentView === 'login') return POLL_MS_LOGIN;
+      return POLL_MS_PESERTA;
+    }
+
+    function scheduleNextPoll() {
+      clearTimeout(pollTimer);
+      pollTimer = setTimeout(async () => {
+        await jalankanSilentPoll(false);
+        scheduleNextPoll();
+      }, getCurrentPollInterval());
+    }
+
+    function showView(view, skipSave) {
+      currentView = view;
+      ['login', 'list', 'ambil', 'hubungi', 'admin'].forEach(v => {
+        document.getElementById('view-' + v).classList.add('hidden');
+      });
+      document.getElementById('view-' + view).classList.remove('hidden');
+
+      const container = document.getElementById('app-container');
+      if (view === 'list' || view === 'admin') {
+        container.classList.remove('justify-center');
+        container.classList.add('justify-start');
+      } else {
+        container.classList.remove('justify-start');
+        container.classList.add('justify-center');
+      }
+
+      if (!skipSave && (view === 'list' || view === 'ambil' || view === 'hubungi')) {
+        updateSavedView(view, selectedItem ? selectedItem.perusahaan : '');
+      }
+      if (!skipSave) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      scheduleNextPoll();
+    }
+
+    // === 1. INIT LOGIN, STATISTIK, CREDITS & DROPDOWN ===
+
+    async function loadInit(silent) {
       const emptyEl = document.getElementById('credits-empty');
       const trackEl = document.getElementById('credits-track');
+      const selKelas = document.getElementById('login-kelas');
 
       try {
-        const res = await callAPI({ action: 'stats' });
+        const res = await callAPI({ action: 'init' });
         if (!res.success) return;
+        lastFetchTime.login = Date.now();
 
         const total = Number(res.total || 0);
         const sudah = Number(res.sudah || 0);
@@ -451,120 +904,306 @@
         document.getElementById('stat-progress').style.width = `${pct}%`;
         document.getElementById('stat-pct').textContent = `${pct}%`;
 
-        const list = Array.isArray(res.perusahaanSudah) ? res.perusahaanSudah : [];
-        if (list.length === 0) {
-          trackEl.classList.add('hidden');
-          emptyEl.classList.remove('hidden');
-          emptyEl.textContent = 'Belum ada proposal yang diambil. Yuk, jadilah yang pertama!';
-          return;
+        const listP = Array.isArray(res.perusahaanSudah) ? res.perusahaanSudah : [];
+        const sig = listP.join('||');
+        if (sig !== lastCreditsSig) {
+          lastCreditsSig = sig;
+          if (listP.length === 0) {
+            trackEl.classList.add('hidden');
+            emptyEl.classList.remove('hidden');
+            emptyEl.textContent = 'Belum ada proposal yang diambil. Yuk, jadilah yang pertama!';
+          } else {
+            const itemsHtml = listP.map((nama, i) => `
+              <div class="w-full">
+                <div class="text-xs font-extrabold text-slate-800 leading-snug tracking-wide uppercase break-words">
+                  ${escHtml(nama)}
+                </div>
+                ${i < listP.length - 1 ? '<div class="text-[9px] text-red-400 tracking-[0.4em] mt-2">&bull; &bull; &bull;</div>' : ''}
+              </div>
+            `).join('');
+            trackEl.innerHTML = itemsHtml + `
+              <div class="pt-4 text-[10px] font-bold tracking-[0.22em] uppercase text-emerald-600">
+                Terima kasih atas kerja samanya
+              </div>
+            `;
+            const durasi = Math.max(12, Math.round(listP.length * 2.5 + 7));
+            trackEl.style.setProperty('--credits-duration', `${durasi}s`);
+            trackEl.style.animation = 'none';
+            void trackEl.offsetHeight;
+            trackEl.style.animation = '';
+            emptyEl.classList.add('hidden');
+            trackEl.classList.remove('hidden');
+          }
         }
 
-        const itemsHtml = list.map((nama, i) => `
-          <div class="w-full">
-            <div class="text-xs font-extrabold text-slate-800 leading-snug tracking-wide uppercase break-words">
-              ${escHtml(nama)}
-            </div>
-            ${i < list.length - 1 ? '<div class="text-[9px] text-red-400 tracking-[0.4em] mt-2">&bull; &bull; &bull;</div>' : ''}
-          </div>
-        `).join('');
+        const prevKelas = selKelas.value;
+        const prevNama = document.getElementById('login-nama').value;
+        initCache = {
+          kelasList: res.kelasList || [],
+          pesertaByKelas: res.pesertaByKelas || {}
+        };
 
-        trackEl.innerHTML = itemsHtml + `
-          <div class="pt-4 text-[10px] font-bold tracking-[0.22em] uppercase text-emerald-600">
-            Terima kasih atas kerja samanya
-          </div>
-        `;
-
-        // Atur kecepatan gulir proporsional dengan jumlah perusahaan
-        const durasi = Math.max(12, Math.round(list.length * 2.5 + 7));
-        trackEl.style.setProperty('--credits-duration', `${durasi}s`);
-        // Restart animasi agar mulai rapi dari bawah
-        trackEl.style.animation = 'none';
-        void trackEl.offsetHeight;
-        trackEl.style.animation = '';
-
-        emptyEl.classList.add('hidden');
-        trackEl.classList.remove('hidden');
+        if (!silent || selKelas.options.length <= 1) {
+          selKelas.innerHTML = `<option value="">-- Pilih Kelas Anda --</option>` +
+            initCache.kelasList.map(k => `<option value="${escHtml(k)}">${escHtml(k)}</option>`).join('');
+          selKelas.disabled = false;
+          if (prevKelas && initCache.pesertaByKelas[prevKelas]) {
+            selKelas.value = prevKelas;
+            onKelasChange(prevNama);
+          }
+        }
       } catch (err) {
-        emptyEl.textContent = 'Statistik belum bisa dimuat saat ini.';
+        if (!silent) {
+          emptyEl.textContent = 'Statistik belum bisa dimuat saat ini.';
+          selKelas.innerHTML = `<option value="">Gagal memuat — refresh halaman</option>`;
+        }
       }
     }
 
-    function tampilkanModal(tipe, judul, pesan, onClose) {
-      const modal = document.getElementById('custom-modal');
-      const iconWrap = document.getElementById('modal-icon-wrap');
-      const iconSuccess = document.getElementById('modal-icon-success');
-      const iconError = document.getElementById('modal-icon-error');
+    function onKelasChange(restoreNamaValue) {
+      const kelas = document.getElementById('login-kelas').value;
+      const selNama = document.getElementById('login-nama');
+      resetLoginStep3();
 
-      document.getElementById('modal-title').textContent = judul;
-      document.getElementById('modal-message').textContent = pesan;
-      modalCallback = onClose || null;
-
-      if (tipe === 'success') {
-        iconWrap.className = 'w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-emerald-100 border border-emerald-200';
-        iconSuccess.classList.remove('hidden');
-        iconError.classList.add('hidden');
-        document.getElementById('modal-btn').textContent = 'Oke, Siap!';
-      } else {
-        iconWrap.className = 'w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-red-100 border border-red-200';
-        iconSuccess.classList.add('hidden');
-        iconError.classList.remove('hidden');
-        document.getElementById('modal-btn').textContent = 'Coba Lagi';
+      if (!kelas || !initCache.pesertaByKelas[kelas]) {
+        selNama.innerHTML = `<option value="">Pilih kelas terlebih dahulu</option>`;
+        selNama.disabled = true;
+        return;
       }
-      modal.classList.remove('hidden');
-    }
 
-    function tutupModal() {
-      document.getElementById('custom-modal').classList.add('hidden');
-      if (typeof modalCallback === 'function') {
-        const cb = modalCallback;
-        modalCallback = null;
-        cb();
+      const list = initCache.pesertaByKelas[kelas];
+      selNama.innerHTML = `<option value="">-- Pilih Nama Lengkap --</option>` +
+        list.map((p, idx) => `<option value="${idx}">${escHtml(p.nama)}</option>`).join('');
+      selNama.disabled = false;
+
+      if (restoreNamaValue !== undefined && restoreNamaValue !== '') {
+        selNama.value = restoreNamaValue;
+        onNamaChange();
       }
     }
 
-    function showView(view) {
-      ['login', 'list', 'ambil', 'hubungi'].forEach(v => {
-        document.getElementById('view-' + v).classList.add('hidden');
-      });
-      document.getElementById('view-' + view).classList.remove('hidden');
-
-      const container = document.getElementById('app-container');
-      if (view === 'list') {
-        container.classList.remove('justify-center');
-        container.classList.add('justify-start');
-      } else {
-        container.classList.remove('justify-start');
-        container.classList.add('justify-center');
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function resetLoginStep3() {
+      selectedLoginOption = null;
+      document.getElementById('section-hp-baru').classList.add('hidden');
+      document.getElementById('section-hp-verif').classList.add('hidden');
+      document.getElementById('input-hp-baru').value = '';
+      document.getElementById('input-hp-ulangi').value = '';
+      document.getElementById('input-hp-last4').value = '';
+      document.getElementById('hp-match-hint').classList.add('hidden');
+      document.getElementById('btn-login').disabled = true;
+      document.getElementById('btn-login-text').textContent = 'Masuk';
     }
 
-    async function handleLogin(e) {
-      e.preventDefault();
-      const nama = document.getElementById('input-nama').value;
+    function onNamaChange() {
+      const kelas = document.getElementById('login-kelas').value;
+      const idxStr = document.getElementById('login-nama').value;
+      const secBaru = document.getElementById('section-hp-baru');
+      const secVerif = document.getElementById('section-hp-verif');
       const btn = document.getElementById('btn-login');
       const btnText = document.getElementById('btn-login-text');
 
+      if (idxStr === '' || !kelas || !initCache.pesertaByKelas[kelas]) {
+        resetLoginStep3();
+        return;
+      }
+
+      const person = initCache.pesertaByKelas[kelas][Number(idxStr)];
+      if (!person) {
+        resetLoginStep3();
+        return;
+      }
+      selectedLoginOption = { no: person.no, nama: person.nama, kelas: kelas, hasPhone: person.hasPhone };
+
+      if (person.hasPhone) {
+        secBaru.classList.add('hidden');
+        secVerif.classList.remove('hidden');
+        btnText.textContent = 'Verifikasi & Masuk';
+      } else {
+        secVerif.classList.add('hidden');
+        secBaru.classList.remove('hidden');
+        btnText.textContent = 'Simpan Nomor & Masuk';
+      }
+      btn.disabled = false;
+    }
+
+    function cekKecocokanHpBaru() {
+      const v1 = document.getElementById('input-hp-baru').value;
+      const v2 = document.getElementById('input-hp-ulangi').value;
+      const hint = document.getElementById('hp-match-hint');
+      if (!v2) {
+        hint.classList.add('hidden');
+        return;
+      }
+      hint.classList.remove('hidden');
+      const f1 = formatWA(v1);
+      const f2 = formatWA(v2);
+      if (!isValidWA(v1)) {
+        hint.textContent = 'Gunakan format nomor HP Indonesia (08... / 628..., min 10 digit).';
+        hint.className = 'text-[11px] font-bold mt-1.5 ml-2 text-amber-600';
+      } else if (f1 === f2) {
+        hint.textContent = '✓ Kedua nomor cocok!';
+        hint.className = 'text-[11px] font-bold mt-1.5 ml-2 text-emerald-600';
+      } else {
+        hint.textContent = '✗ Nomor belum sama, periksa lagi.';
+        hint.className = 'text-[11px] font-bold mt-1.5 ml-2 text-red-600';
+      }
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      if (!selectedLoginOption) {
+        tampilkanModal('error', 'Data Belum Dipilih', 'Silakan pilih Kelas dan Nama Lengkap Anda terlebih dahulu.');
+        return;
+      }
+
+      if (selectedLoginOption.hasPhone) {
+        const last4 = normalizeDigits(document.getElementById('input-hp-last4').value);
+        if (last4.length !== 4) {
+          tampilkanModal('error', '4 Digit Belum Lengkap', 'Masukkan tepat 4 digit terakhir nomor HP/WA Anda yang sudah terdaftar.');
+          return;
+        }
+        await prosesLoginUlang(selectedLoginOption, last4);
+      } else {
+        const hp1 = document.getElementById('input-hp-baru').value.trim();
+        const hp2 = document.getElementById('input-hp-ulangi').value.trim();
+        if (!isValidWA(hp1)) {
+          tampilkanModal('error', 'Nomor Belum Valid', 'Masukkan nomor WhatsApp aktif yang valid dengan awalan 08 atau 628 (minimal 10 digit).');
+          return;
+        }
+        if (formatWA(hp1) !== formatWA(hp2)) {
+          tampilkanModal('error', 'Nomor Belum Cocok', 'Kedua kolom nomor HP/WA tidak sama. Periksa kembali supaya tidak salah ketik ya!');
+          return;
+        }
+
+        tampilkanModal(
+          'confirm',
+          'Pastikan Data Sudah Benar',
+          'Periksa kembali identitas dan nomor WhatsApp aktif Anda:',
+          {
+            detailHtml: `
+              <div><span class="text-slate-400">Nama:</span> <strong class="text-slate-900">${escHtml(selectedLoginOption.nama)}</strong></div>
+              <div><span class="text-slate-400">Kelas:</span> <strong class="text-red-700">${escHtml(selectedLoginOption.kelas)}</strong></div>
+              <div><span class="text-slate-400">No. WA:</span> <strong class="text-emerald-600">${escHtml(formatDisplayHP(hp1))}</strong></div>
+            `,
+            cancelText: 'Ubah',
+            okText: 'Ya, Benar & Masuk',
+            onConfirm: () => prosesLoginPertama(selectedLoginOption, hp1, hp2)
+          }
+        );
+      }
+    }
+
+    async function prosesLoginPertama(opt, hp1, hp2) {
+      const btn = document.getElementById('btn-login');
+      const btnText = document.getElementById('btn-login-text');
+      btn.disabled = true;
+      btnText.textContent = 'Menyimpan & masuk...';
+
+      try {
+        const res = await callAPI({
+          action: 'login_first',
+          no: opt.no,
+          nama: opt.nama,
+          kelas: opt.kelas,
+          hp1: hp1,
+          hp2: hp2
+        });
+        btn.disabled = false;
+        btnText.textContent = 'Simpan Nomor & Masuk';
+
+        if (!res.success) {
+          if (res.alreadyHasPhone) loadInit(false);
+          tampilkanModal('error', res.busy ? 'Server Sedang Sibuk' : 'Ups, Gagal Masuk', res.message);
+          return;
+        }
+        setPesertaMasuk(res, 'list');
+      } catch (err) {
+        btn.disabled = false;
+        btnText.textContent = 'Simpan Nomor & Masuk';
+        tampilkanModal('error', 'Koneksi Terganggu', 'Sepertinya ada kendala saat menghubungkan ke server. Coba sebentar lagi ya!');
+      }
+    }
+
+    async function prosesLoginUlang(opt, last4) {
+      const btn = document.getElementById('btn-login');
+      const btnText = document.getElementById('btn-login-text');
       btn.disabled = true;
       btnText.textContent = 'Memeriksa data...';
 
       try {
-        const res = await callAPI({ action: 'login', nama: nama });
+        const res = await callAPI({
+          action: 'login_repeat',
+          no: opt.no,
+          nama: opt.nama,
+          kelas: opt.kelas,
+          last4: last4
+        });
         btn.disabled = false;
-        btnText.textContent = 'Masuk';
+        btnText.textContent = 'Verifikasi & Masuk';
+
         if (!res.success) {
-          tampilkanModal('error', 'Ups, Belum Ketemu', res.message);
+          if (res.needFirstLogin) loadInit(false);
+          tampilkanModal('error', 'Verifikasi Gagal', res.message);
           return;
         }
-        currentUser = res.user;
-        listData = res.peserta;
-        renderTabel();
-        showView('list');
+        setPesertaMasuk(res, 'list');
       } catch (err) {
         btn.disabled = false;
-        btnText.textContent = 'Masuk';
+        btnText.textContent = 'Verifikasi & Masuk';
         tampilkanModal('error', 'Koneksi Terganggu', 'Sepertinya ada kendala saat menghubungkan ke server. Coba sebentar lagi ya!');
       }
+    }
+
+    function setPesertaMasuk(res, targetView, targetPerusahaan) {
+      currentUser = res.user;
+      listData = res.peserta || [];
+      lastPesertaSig = JSON.stringify(listData);
+      lastFetchTime.peserta = Date.now();
+
+      saveSession({
+        role: 'peserta',
+        no: currentUser.no,
+        nama: currentUser.nama,
+        kelas: currentUser.kelas,
+        last4: currentUser.hpLast4,
+        lastView: targetView || 'list',
+        selectedPerusahaan: targetPerusahaan || ''
+      });
+
+      renderTabel();
+      document.getElementById('list-last-updated').innerHTML =
+        `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Diperbarui ${jamSekarang()} &bull; auto-refresh 2 mnt</span>`;
+
+      if (targetView === 'hubungi' && targetPerusahaan) {
+        const idx = listData.findIndex(x => isSamePersonAsUser(x) && x.perusahaan === targetPerusahaan);
+        if (idx !== -1 && listData[idx].status === 'SUDAH') {
+          bukaHubungi(idx, true);
+          return;
+        }
+      } else if (targetView === 'ambil' && targetPerusahaan) {
+        const idx = listData.findIndex(x => isSamePersonAsUser(x) && x.perusahaan === targetPerusahaan);
+        if (idx !== -1 && listData[idx].status === 'BELUM') {
+          bukaAmbil(idx, true);
+          return;
+        }
+      }
+      showView('list');
+    }
+
+    // === 2. DAFTAR PESERTA SEKELAS ===
+
+    function isSamePersonAsUser(item) {
+      return String(item.no || '') === String(currentUser.no || '') &&
+        item.nama.trim().toUpperCase() === currentUser.nama.trim().toUpperCase();
+    }
+
+    function isPengambilRow(item) {
+      if (!item.namaPengambil) return false;
+      const pNameU = item.namaPengambil.trim().toUpperCase();
+      const pKelasU = String(item.kelasPengambil || '').trim().toUpperCase();
+      const uNameU = currentUser.nama.trim().toUpperCase();
+      const uKelasU = currentUser.kelas.trim().toUpperCase();
+      return pKelasU ? (pNameU === uNameU && pKelasU === uKelasU) : (pNameU === uNameU);
     }
 
     function buatStatusHtml(item, idx, isMe, isPengambil, isSendirian, isMobile) {
@@ -575,9 +1214,15 @@
       if (isMe) {
         if (item.status === 'SUDAH') {
           if (isSendirian || isPengambil) {
-            return `<span class="inline-block ${widthClass} bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold ${padBadge} rounded-full">SUDAH DIAMBIL</span>`;
+            const sub = isPengambil && !isSendirian
+              ? `<div class="text-[10px] font-semibold text-emerald-700 mt-1">Anda pengambil proposal</div>`
+              : '';
+            return `<span class="inline-block ${widthClass} bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold ${padBadge} rounded-full">SUDAH DIAMBIL</span>${sub}`;
           }
-          return `<button onclick="bukaHubungi(${idx})" class="btn-green-glow ${widthClass} text-white font-bold ${padBtn} rounded-full">HUBUNGI REKAN</button>`;
+          const subK = item.sudahKontak
+            ? `<div class="text-[10px] font-semibold text-emerald-600 mt-1">&#10003; Sudah diklik WA (${escHtml(item.waktuKontak)})</div>`
+            : '';
+          return `<button onclick="bukaHubungi(${idx})" class="btn-green-glow ${widthClass} text-white font-bold ${padBtn} rounded-full">HUBUNGI REKAN</button>${subK}`;
         }
         return `<button onclick="bukaAmbil(${idx})" class="btn-red-glow ${widthClass} text-white font-bold ${padBtn} rounded-full">AMBIL SEKARANG</button>`;
       }
@@ -593,13 +1238,11 @@
       document.getElementById('user-kelas').textContent = currentUser.kelas;
       document.getElementById('total-peserta').textContent = `${listData.length} Peserta`;
 
-      const userNamaUpper = currentUser.nama.trim().toUpperCase();
-
-      // Posisikan nama peserta yang sedang login di urutan paling atas (nomor 1)
       listData.sort((a, b) => {
-        const aMe = a.nama.trim().toUpperCase() === userNamaUpper ? 0 : 1;
-        const bMe = b.nama.trim().toUpperCase() === userNamaUpper ? 0 : 1;
-        return aMe - bMe;
+        const aMe = isSamePersonAsUser(a) ? 0 : 1;
+        const bMe = isSamePersonAsUser(b) ? 0 : 1;
+        if (aMe !== bMe) return aMe - bMe;
+        return a.nama.localeCompare(b.nama, 'id');
       });
 
       const tbody = document.getElementById('table-body');
@@ -609,19 +1252,17 @@
 
       listData.forEach((item, idx) => {
         const nomor = idx + 1;
-        const isMe = item.nama.trim().toUpperCase() === userNamaUpper;
-        const isPengambil = item.namaPengambil && (item.namaPengambil.trim().toUpperCase() === userNamaUpper);
+        const isMe = isSamePersonAsUser(item);
+        const isPengambil = isPengambilRow(item);
         const isSendirian = (item.totalDiPerusahaan || 1) <= 1;
 
         const badgeSaya = isMe
           ? `<span class="inline-block px-2 py-0.5 text-[10px] font-bold bg-red-600 text-white rounded-full whitespace-nowrap shrink-0">SAYA</span>`
           : '';
-
         const numClass = isMe
           ? 'bg-red-600 text-white shadow-sm'
           : 'bg-red-100/80 text-red-700 border border-red-200/70';
 
-        // 1. Baris Tabel (Desktop)
         const tr = document.createElement('tr');
         tr.className = isMe ? 'bg-red-50/75' : 'hover:bg-red-50/30 transition';
         tr.innerHTML = `
@@ -639,7 +1280,6 @@
         `;
         tbody.appendChild(tr);
 
-        // 2. Kartu Vertikal (Smartphone)
         const card = document.createElement('div');
         card.className = `${isMe ? 'neu-card-me' : 'neu-card'} rounded-2xl p-4 space-y-2.5`;
         card.innerHTML = `
@@ -663,17 +1303,160 @@
       });
     }
 
-    function bukaAmbil(idx) {
+    async function refreshPeserta(silent, forceIncludeLog) {
+      if (!currentUser) return;
+      const includeLog = forceIncludeLog !== undefined ? forceIncludeLog : !silent;
+      const icon = document.getElementById('icon-refresh-list');
+      if (!silent) icon.classList.add('is-spinning');
+
+      try {
+        const res = await callAPI({
+          action: 'refresh_peserta',
+          no: currentUser.no,
+          nama: currentUser.nama,
+          kelas: currentUser.kelas,
+          last4: currentUser.hpLast4,
+          includeLog: includeLog
+        });
+        if (!silent) icon.classList.remove('is-spinning');
+
+        if (!res.success) {
+          if (res.wrongPin || res.needFirstLogin) logout();
+          return;
+        }
+        lastFetchTime.peserta = Date.now();
+
+        currentUser = res.user;
+        const newList = res.peserta || [];
+
+        // Jika server melewati pembacaan LOG_KONTAK, pertahankan status kontak lokal
+        if (res.logSkipped) {
+          const prevKontakByPerusahaan = {};
+          listData.forEach(old => {
+            if (isSamePersonAsUser(old) && old.sudahKontak) {
+              prevKontakByPerusahaan[old.perusahaan] = old.waktuKontak || '';
+            }
+          });
+          newList.forEach(item => {
+            if (isSamePersonAsUser(item) && prevKontakByPerusahaan[item.perusahaan] !== undefined) {
+              item.sudahKontak = true;
+              item.waktuKontak = prevKontakByPerusahaan[item.perusahaan];
+            }
+          });
+        }
+
+        const newSig = JSON.stringify(newList);
+        const changed = newSig !== lastPesertaSig;
+
+        if (changed) {
+          lastPesertaSig = newSig;
+          listData = newList;
+          const prevScroll = window.scrollY;
+          renderTabel();
+
+          if (currentView === 'ambil' && selectedItem) {
+            const match = listData.find(x => isSamePersonAsUser(x) && x.perusahaan === selectedItem.perusahaan);
+            if (match && match.status === 'SUDAH') {
+              selectedItem = match;
+              showView('list');
+              showToast('Proposal perusahaan ini sudah diambil rekan lain.');
+            }
+          } else if (currentView === 'hubungi' && selectedItem) {
+            const match = listData.find(x => isSamePersonAsUser(x) && x.perusahaan === selectedItem.perusahaan);
+            if (match) {
+              selectedItem = match;
+              isiFieldHubungi(match);
+            }
+          } else if (currentView === 'list') {
+            window.scrollTo({ top: prevScroll });
+          }
+        }
+
+        document.getElementById('list-last-updated').innerHTML =
+          `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Diperbarui ${jamSekarang()} &bull; auto-refresh 2 mnt</span>`;
+        if (!silent) showToast(changed ? 'Data terbaru berhasil dimuat!' : 'Data sudah paling baru.');
+      } catch (err) {
+        if (!silent) {
+          icon.classList.remove('is-spinning');
+          showToast('Gagal memuat ulang, coba lagi.');
+        }
+      }
+    }
+
+    function refreshPesertaManual() {
+      refreshPeserta(false, true);
+    }
+
+    // === 3. KONFIRMASI PENGAMBILAN ===
+
+    function bukaAmbil(idx, skipSave) {
       selectedItem = listData[idx];
       document.getElementById('ambil-perusahaan').textContent = selectedItem.perusahaan;
       document.getElementById('ambil-alamat').textContent = selectedItem.alamat;
-      document.getElementById('ambil-nama').value = currentUser.nama;
-      document.getElementById('ambil-wa').value = '';
-      showView('ambil');
+      document.getElementById('ambil-nama-display').textContent = currentUser.nama;
+      document.getElementById('ambil-kelas-display').textContent = currentUser.kelas;
+      document.getElementById('ambil-wa-display').textContent = currentUser.noHpDisplay;
+
+      overrideWaOpen = false;
+      document.getElementById('override-wa-wrap').classList.add('hidden');
+      document.getElementById('btn-toggle-override-wa').textContent = 'Nomor WhatsApp yang bisa dihubungi berbeda? Klik di sini';
+      document.getElementById('override-wa-1').value = '';
+      document.getElementById('override-wa-2').value = '';
+      document.getElementById('override-wa-hint').classList.add('hidden');
+
+      showView('ambil', skipSave);
     }
 
-    async function handleSimpanAmbil(e) {
-      e.preventDefault();
+    function toggleOverrideWa() {
+      overrideWaOpen = !overrideWaOpen;
+      const wrap = document.getElementById('override-wa-wrap');
+      const btn = document.getElementById('btn-toggle-override-wa');
+      if (overrideWaOpen) {
+        wrap.classList.remove('hidden');
+        btn.textContent = 'Batalkan ganti nomor (pakai nomor terdaftar)';
+      } else {
+        wrap.classList.add('hidden');
+        btn.textContent = 'Nomor WhatsApp yang bisa dihubungi berbeda? Klik di sini';
+        document.getElementById('override-wa-1').value = '';
+        document.getElementById('override-wa-2').value = '';
+        document.getElementById('override-wa-hint').classList.add('hidden');
+      }
+    }
+
+    function cekKecocokanOverrideWa() {
+      const v1 = document.getElementById('override-wa-1').value;
+      const v2 = document.getElementById('override-wa-2').value;
+      const hint = document.getElementById('override-wa-hint');
+      if (!v2) { hint.classList.add('hidden'); return; }
+      hint.classList.remove('hidden');
+      if (!isValidWA(v1)) {
+        hint.textContent = 'Gunakan format 08... / 628... (minimal 10 digit).';
+        hint.className = 'text-[11px] font-bold ml-2 text-amber-600';
+      } else if (formatWA(v1) === formatWA(v2)) {
+        hint.textContent = '✓ Nomor pengganti cocok!';
+        hint.className = 'text-[11px] font-bold ml-2 text-emerald-600';
+      } else {
+        hint.textContent = '✗ Nomor pengganti belum sama.';
+        hint.className = 'text-[11px] font-bold ml-2 text-red-600';
+      }
+    }
+
+    async function handleSimpanAmbil() {
+      let overrideWa = '';
+      if (overrideWaOpen) {
+        const o1 = document.getElementById('override-wa-1').value.trim();
+        const o2 = document.getElementById('override-wa-2').value.trim();
+        if (!isValidWA(o1)) {
+          tampilkanModal('error', 'Nomor Pengganti Invalid', 'Periksa nomor WhatsApp pengganti (awalan 08 atau 628, min 10 digit).');
+          return;
+        }
+        if (formatWA(o1) !== formatWA(o2)) {
+          tampilkanModal('error', 'Nomor Belum Sama', 'Kedua isian nomor WhatsApp pengganti harus sama persis.');
+          return;
+        }
+        overrideWa = o1;
+      }
+
       const btn = document.getElementById('btn-simpan-ambil');
       btn.disabled = true;
       btn.textContent = 'Menyimpan...';
@@ -681,71 +1464,507 @@
       try {
         const res = await callAPI({
           action: 'ambil',
+          no: currentUser.no,
+          nama: currentUser.nama,
+          kelas: currentUser.kelas,
+          last4: currentUser.hpLast4,
           perusahaan: selectedItem.perusahaan,
-          namaPengambil: document.getElementById('ambil-nama').value,
-          kelasPengambil: currentUser.kelas,
-          waTerbaru: document.getElementById('ambil-wa').value
+          overrideWa: overrideWa
         });
         btn.disabled = false;
-        btn.textContent = 'Konfirmasi & Simpan';
+        btn.textContent = 'Ya, Konfirmasi Sudah Diambil';
 
         if (!res.success) {
-          tampilkanModal('error', 'Data Belum Lengkap', res.message);
+          const title = res.alreadyTaken
+            ? 'Sudah Diambil Rekan'
+            : (res.busy ? 'Server Sedang Sibuk' : 'Gagal Menyimpan');
+          tampilkanModal('error', title, res.message, {
+            onConfirm: () => {
+              if (res.alreadyTaken) {
+                refreshPeserta(true, false);
+                showView('list');
+              }
+            }
+          });
           return;
         }
-        tampilkanModal('success', 'Berhasil Disimpan!', res.message, async () => {
-          loadStatistik();
-          const ref = await callAPI({ action: 'login', nama: currentUser.nama });
-          if (ref.success) {
-            listData = ref.peserta;
-            renderTabel();
+
+        tampilkanModal('success', 'Berhasil Disimpan!', res.message, {
+          onConfirm: async () => {
+            await refreshPeserta(true, false);
+            showView('list');
           }
-          showView('list');
         });
       } catch (err) {
         btn.disabled = false;
-        btn.textContent = 'Konfirmasi & Simpan';
+        btn.textContent = 'Ya, Konfirmasi Sudah Diambil';
         tampilkanModal('error', 'Gagal Menyimpan', 'Maaf, data belum berhasil disimpan. Coba ulangi sekali lagi ya!');
       }
     }
 
-    function bukaHubungi(idx) {
-      selectedItem = listData[idx];
-      document.getElementById('hub-perusahaan').textContent = selectedItem.perusahaan;
-      document.getElementById('hub-nama').textContent = selectedItem.namaPengambil || '-';
-      document.getElementById('hub-kelas').textContent = selectedItem.kelasPengambil || '-';
-      document.getElementById('hub-tanggal').textContent = selectedItem.tanggalAmbil || '-';
-      document.getElementById('hub-wa').textContent = selectedItem.waPengambil || '-';
-      showView('hubungi');
+    // === 4. HUBUNGI REKAN ===
+
+    function isiFieldHubungi(item) {
+      document.getElementById('hub-perusahaan').textContent = item.perusahaan;
+      document.getElementById('hub-nama').textContent = item.namaPengambil || '-';
+      document.getElementById('hub-kelas').textContent = item.kelasPengambil || '-';
+      document.getElementById('hub-tanggal').textContent = item.tanggalAmbil || '-';
+      document.getElementById('hub-wa').textContent = item.waPengambilDisplay || item.waPengambil || '-';
+
+      const badge = document.getElementById('hub-kontak-badge');
+      if (item.sudahKontak) {
+        badge.classList.remove('hidden');
+        badge.innerHTML = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold">&#10003; Anda sudah menghubungi via WA (${escHtml(item.waktuKontak)})</span>`;
+      } else {
+        badge.classList.add('hidden');
+      }
     }
 
-    function klikChatWA() {
-      const waRaw = String(selectedItem.waPengambil || '').replace(/[^0-9]/g, '');
-      const waLink = waRaw.startsWith('0') ? '62' + waRaw.substring(1) : waRaw;
+    function bukaHubungi(idx, skipSave) {
+      selectedItem = listData[idx];
+      isiFieldHubungi(selectedItem);
+      showView('hubungi', skipSave);
+    }
+
+    async function klikChatWA() {
+      const waLink = formatWA(selectedItem.waPengambil);
       const pesan = encodeURIComponent(
         `Halo ${selectedItem.namaPengambil}, saya ${currentUser.nama} (${currentUser.kelas}). Izin menghubungi terkait proposal magang di ${selectedItem.perusahaan} yang sudah diambil.`
       );
 
-      callAPI({
-        action: 'log_kontak',
-        namaPenghubung: currentUser.nama,
-        kelasPenghubung: currentUser.kelas,
-        perusahaan: selectedItem.perusahaan,
-        namaPengambil: selectedItem.namaPengambil
-      });
-
       window.open(`https://wa.me/${waLink}?text=${pesan}`, '_blank');
+
+      try {
+        const res = await callAPI({
+          action: 'log_kontak',
+          no: currentUser.no,
+          nama: currentUser.nama,
+          kelas: currentUser.kelas,
+          last4: currentUser.hpLast4,
+          perusahaan: selectedItem.perusahaan,
+          namaPengambil: selectedItem.namaPengambil
+        });
+        if (res.success) {
+          selectedItem.sudahKontak = true;
+          selectedItem.waktuKontak = res.waktu || jamSekarang();
+          isiFieldHubungi(selectedItem);
+          renderTabel();
+          lastPesertaSig = JSON.stringify(listData);
+          showToast('Riwayat kontak tercatat otomatis!');
+        }
+      } catch (e) {}
     }
 
     function logout() {
       currentUser = null;
       listData = [];
-      document.getElementById('input-nama').value = '';
-      loadStatistik();
-      showView('login');
+      selectedItem = null;
+      lastPesertaSig = '';
+      clearSession();
+      resetLoginStep3();
+      document.getElementById('login-kelas').value = '';
+      onKelasChange();
+      showView('login', true);
+      loadInit(false);
     }
 
-    document.addEventListener('DOMContentLoaded', loadStatistik);
+    // === 5. PANEL ADMIN ===
+
+    function bukaModalAdmin() {
+      document.getElementById('admin-pin-error').classList.add('hidden');
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-pin-input').type = 'password';
+      document.getElementById('admin-pin-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('admin-pin-input').focus(), 120);
+    }
+
+    function tutupModalAdmin() {
+      document.getElementById('admin-pin-modal').classList.add('hidden');
+    }
+
+    function togglePinEye() {
+      const inp = document.getElementById('admin-pin-input');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('admin-pin-input').value;
+      const errBox = document.getElementById('admin-pin-error');
+      const btn = document.getElementById('btn-submit-admin-pin');
+
+      errBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Memverifikasi...';
+
+      try {
+        const res = await callAPI({ action: 'admin_login', pin: pin });
+        btn.disabled = false;
+        btn.textContent = 'Masuk Panel Admin';
+
+        if (!res.success) {
+          errBox.textContent = res.message || 'PIN salah.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        tutupModalAdmin();
+        adminToken = res.token;
+        adminData = res.data;
+        lastAdminSig = JSON.stringify(adminData);
+        lastFetchTime.admin = Date.now();
+        saveSession({ role: 'admin', token: adminToken, tab: adminTab });
+        renderAdminAll();
+        showView('admin', true);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Masuk Panel Admin';
+        errBox.textContent = 'Gagal terhubung ke server. Coba lagi.';
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    function adminLogout() {
+      if (adminToken) {
+        callAPI({ action: 'admin_logout', token: adminToken }).catch(() => {});
+      }
+      adminToken = null;
+      adminData = null;
+      lastAdminSig = '';
+      clearSession();
+      showView('login', true);
+      loadInit(false);
+    }
+
+    async function refreshAdmin(silent, force) {
+      if (!adminToken) return;
+      const icon = document.getElementById('icon-refresh-admin');
+      if (!silent) icon.classList.add('is-spinning');
+
+      try {
+        const res = await callAPI({ action: 'admin_data', token: adminToken, force: Boolean(force) });
+        if (!silent) icon.classList.remove('is-spinning');
+
+        if (!res.success) {
+          if (res.unauthorized) {
+            adminToken = null;
+            adminData = null;
+            clearSession();
+            showView('login', true);
+            tampilkanModal('error', 'Sesi Admin Berakhir', res.message);
+          }
+          return;
+        }
+        lastFetchTime.admin = Date.now();
+
+        const newSig = JSON.stringify(res.data);
+        const changed = newSig !== lastAdminSig;
+        if (changed) {
+          adminData = res.data;
+          lastAdminSig = newSig;
+          const prevScroll = window.scrollY;
+          renderAdminAll();
+          window.scrollTo({ top: prevScroll });
+        }
+
+        document.getElementById('admin-last-updated').innerHTML =
+          `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span>Diperbarui ${jamSekarang()} &bull; auto-refresh aktif (25 dtk)</span>`;
+        if (!silent) showToast(changed ? 'Data admin diperbarui!' : 'Semua data sudah terbaru.');
+      } catch (err) {
+        if (!silent) {
+          icon.classList.remove('is-spinning');
+          showToast('Gagal memuat ulang data admin.');
+        }
+      }
+    }
+
+    function refreshAdminManual() {
+      refreshAdmin(false, true);
+    }
+
+    function setAdminTab(tab) {
+      adminTab = tab;
+      const s = loadSession();
+      if (s && s.role === 'admin') {
+        s.tab = tab;
+        saveSession(s);
+      }
+      updateAdminTabStyles();
+      renderAdminList();
+    }
+
+    function updateAdminTabStyles() {
+      const map = ['sudah', 'belum', 'semua', 'log'];
+      map.forEach(t => {
+        const btn = document.getElementById('adm-tab-' + t);
+        if (t === adminTab) {
+          btn.className = 'btn-red-glow text-white px-3.5 py-2 rounded-full text-xs font-bold transition';
+        } else {
+          btn.className = 'btn-back-neu text-red-700 px-3.5 py-2 rounded-full text-xs font-bold transition';
+        }
+      });
+      document.getElementById('adm-filter-bar').classList.toggle('hidden', adminTab === 'log');
+    }
+
+    function renderAdminAll() {
+      if (!adminData) return;
+      const sum = adminData.summary;
+      document.getElementById('adm-stat-total').textContent = sum.totalPerusahaan;
+      document.getElementById('adm-stat-sudah').textContent = sum.sudahDiambil;
+      document.getElementById('adm-stat-belum').textContent = sum.belumDiambil;
+      document.getElementById('adm-stat-kontak').textContent = sum.totalPesertaUnikKontak;
+      document.getElementById('adm-stat-kontak-sub').textContent = `Total log klik WA: ${sum.totalLogKontak}`;
+      document.getElementById('adm-stat-hp-sub').textContent = `Update HP: ${sum.totalSudahUpdateHp}/${sum.totalPeserta} peserta`;
+
+      const selKelas = document.getElementById('adm-kelas-filter');
+      const prevKelas = selKelas.value;
+      selKelas.innerHTML = `<option value="">Semua Kelas</option>` +
+        (adminData.kelasList || []).map(k => `<option value="${escHtml(k)}">${escHtml(k)}</option>`).join('');
+      if (prevKelas) selKelas.value = prevKelas;
+
+      updateAdminTabStyles();
+      renderAdminList();
+      document.getElementById('admin-last-updated').innerHTML =
+        `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span>Diperbarui ${jamSekarang()} &bull; auto-refresh aktif (25 dtk)</span>`;
+    }
+
+    function renderAdminList() {
+      if (!adminData) return;
+      const box = document.getElementById('adm-list-container');
+      const countEl = document.getElementById('adm-count-info');
+
+      if (adminTab === 'log') {
+        const logs = adminData.recentLogs || [];
+        countEl.textContent = `Menampilkan ${logs.length} riwayat klik WA terbaru`;
+        if (logs.length === 0) {
+          box.innerHTML = `<div class="neu-card rounded-3xl p-8 text-center text-sm text-slate-400">Belum ada peserta yang mengklik tombol WhatsApp pengambil.</div>`;
+          return;
+        }
+        box.innerHTML = logs.map(l => `
+          <div class="neu-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="min-w-0 space-y-1">
+              <div class="text-sm font-extrabold text-slate-900 break-words">
+                ${escHtml(l.namaPenghubung)}
+                <span class="font-medium text-slate-400">→</span>
+                <span class="text-emerald-700">${escHtml(l.namaPengambil)}</span>
+              </div>
+              <div class="text-xs text-slate-600 break-words">${escHtml(l.perusahaan)}</div>
+              <div class="flex items-center gap-2 flex-wrap pt-0.5">
+                <span class="px-2 py-0.5 rounded-lg bg-red-100/90 text-red-700 text-[10px] font-bold">${escHtml(l.kelasPenghubung || '-')}</span>
+                ${l.waPenghubung
+                  ? `<a href="https://wa.me/${escHtml(l.waPenghubung)}" target="_blank" class="text-[11px] font-bold text-emerald-600 hover:underline">${escHtml(l.noHpPenghubung)}</a>`
+                  : `<span class="text-[11px] text-slate-400">No. HP belum tercatat</span>`}
+              </div>
+            </div>
+            <div class="text-[11px] font-semibold text-slate-500 bg-white/75 px-3 py-1 rounded-full border border-red-100 self-start sm:self-center shrink-0">
+              ${escHtml(l.waktu)}
+            </div>
+          </div>
+        `).join('');
+        return;
+      }
+
+      const q = document.getElementById('adm-search').value.trim().toUpperCase();
+      const kelasFilter = document.getElementById('adm-kelas-filter').value.trim().toUpperCase();
+
+      const filtered = (adminData.companies || []).filter(c => {
+        if (adminTab === 'sudah' && c.status !== 'SUDAH') return false;
+        if (adminTab === 'belum' && c.status !== 'BELUM') return false;
+
+        if (kelasFilter) {
+          const pengambilMatch = c.kelasPengambil && c.kelasPengambil.toUpperCase() === kelasFilter;
+          const memberMatch = c.pesertaLain.some(m => m.kelas.toUpperCase() === kelasFilter);
+          if (!pengambilMatch && !memberMatch) return false;
+        }
+
+        if (q) {
+          const hay = [
+            c.perusahaan,
+            c.alamat,
+            c.namaPengambil,
+            c.kelasPengambil,
+            c.waPengambilDisplay,
+            ...c.pesertaLain.map(m => `${m.nama} ${m.kelas} ${m.noHpTerbaru} ${m.noHpLama}`)
+          ].join(' ').toUpperCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      countEl.textContent = `Menampilkan ${filtered.length} perusahaan`;
+
+      if (filtered.length === 0) {
+        box.innerHTML = `<div class="neu-card rounded-3xl p-8 text-center text-sm text-slate-400">Tidak ada data perusahaan yang cocok dengan filter ini.</div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map(c => {
+        const isSudah = c.status === 'SUDAH';
+        const statusBadge = isSudah
+          ? `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold whitespace-nowrap">SUDAH DIAMBIL</span>`
+          : `<span class="px-3 py-1 rounded-full bg-red-100 text-red-700 border border-red-200 text-[10px] font-extrabold whitespace-nowrap">BELUM DIAMBIL</span>`;
+
+        const pickerSection = isSudah ? `
+          <div class="bg-emerald-50/75 border border-emerald-200/80 rounded-2xl p-3.5 sm:p-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Pengambil Proposal</div>
+                <div class="text-sm font-extrabold text-slate-900 mt-0.5 break-words">${escHtml(c.namaPengambil || '-')}</div>
+                <div class="flex items-center gap-2 flex-wrap mt-1">
+                  <span class="px-2 py-0.5 rounded-lg bg-white text-red-700 border border-red-100 text-[10px] font-bold">${escHtml(c.kelasPengambil || 'Kelas tidak diketahui')}</span>
+                  <span class="text-[11px] font-medium text-slate-500">${escHtml(c.tanggalAmbil || '-')}</span>
+                </div>
+              </div>
+              ${c.waPengambil ? `
+                <a href="https://wa.me/${escHtml(c.waPengambil)}" target="_blank"
+                  class="btn-green-glow inline-flex items-center justify-center gap-1.5 text-white text-xs font-bold px-3.5 py-2 rounded-full shrink-0 self-start sm:self-center">
+                  <span>WA: ${escHtml(c.waPengambilDisplay)}</span>
+                </a>
+              ` : `<span class="text-xs text-slate-400">No. HP kosong</span>`}
+            </div>
+          </div>
+        ` : '';
+
+        let membersHtml = '';
+        if (isSudah && c.isSendirian) {
+          membersHtml = `<div class="text-xs text-slate-500 italic bg-white/60 rounded-xl px-3.5 py-2.5 border border-red-100/70">Peserta magang sendiri di perusahaan ini (tidak ada rekan lain).</div>`;
+        } else {
+          const headerTitle = isSudah
+            ? `Peserta Lain (${c.totalKontak}/${c.pesertaLain.length} sudah menghubungi)`
+            : `Daftar Peserta (${c.pesertaLain.length} orang)`;
+
+          const rows = c.pesertaLain.map(m => {
+            const hpHtml = m.noHpTerbaru
+              ? `<a href="https://wa.me/${escHtml(m.waTerbaru)}" target="_blank" class="text-[11px] font-bold text-emerald-700 hover:underline">${escHtml(m.noHpTerbaru)}</a>`
+              : (m.noHpLama
+                  ? `<a href="https://wa.me/${escHtml(m.waLama)}" target="_blank" class="text-[11px] font-semibold text-amber-700 hover:underline">${escHtml(m.noHpLama)} <span class="font-normal text-slate-400">(data lama)</span></a>`
+                  : `<span class="text-[11px] text-slate-400">Belum update HP</span>`);
+
+            const kontakBadge = isSudah
+              ? (m.sudahMenghubungi
+                  ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold whitespace-nowrap">&#10003; Sudah Menghubungi <span class="font-semibold hidden sm:inline">(${escHtml(m.waktuKontak)})</span></span>`
+                  : `<span class="inline-block px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold whitespace-nowrap">Belum Menghubungi</span>`)
+              : (m.noHpTerbaru
+                  ? `<span class="inline-block px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-bold whitespace-nowrap">HP Terbaru</span>`
+                  : `<span class="inline-block px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-bold whitespace-nowrap">Belum Update HP</span>`);
+
+            const waktuMobile = isSudah && m.sudahMenghubungi
+              ? `<div class="sm:hidden text-[10px] text-emerald-600 font-medium">Klik WA: ${escHtml(m.waktuKontak)}</div>`
+              : '';
+
+            return `
+              <div class="bg-white/75 rounded-xl p-3 border border-red-100/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-slate-900 break-words">${escHtml(m.nama)}</div>
+                  <div class="flex items-center gap-2 flex-wrap mt-1">
+                    <span class="px-2 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-100 text-[10px] font-bold">${escHtml(m.kelas)}</span>
+                    ${hpHtml}
+                  </div>
+                  ${waktuMobile}
+                </div>
+                <div class="shrink-0 self-start sm:self-center">${kontakBadge}</div>
+              </div>
+            `;
+          }).join('');
+
+          membersHtml = `
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 px-0.5">${headerTitle}</div>
+              <div class="space-y-2">${rows}</div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="neu-card rounded-3xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="min-w-0">
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug break-words">${escHtml(c.perusahaan)}</h3>
+                <p class="text-[11px] text-slate-500 leading-relaxed break-words mt-0.5">${escHtml(c.alamat)}</p>
+              </div>
+              <div class="shrink-0">${statusBadge}</div>
+            </div>
+            ${pickerSection}
+            ${membersHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // === 6. POLLING DINAMIS, JEDA visibilitychange & BOOT ===
+
+    async function jalankanSilentPoll(fromVisibility) {
+      if (isPolling || document.visibilityState !== 'visible') return;
+
+      const now = Date.now();
+      if (fromVisibility) {
+        if (currentView === 'admin' && now - lastFetchTime.admin < VISIBILITY_COOLDOWN_ADMIN) return;
+        if (currentView === 'login' && now - lastFetchTime.login < VISIBILITY_COOLDOWN_PESERTA) return;
+        if ((currentView === 'list' || currentView === 'ambil' || currentView === 'hubungi') &&
+            now - lastFetchTime.peserta < VISIBILITY_COOLDOWN_PESERTA) return;
+      }
+
+      isPolling = true;
+      try {
+        if (currentView === 'login') {
+          await loadInit(true);
+        } else if (currentView === 'admin') {
+          await refreshAdmin(true, false);
+        } else {
+          await refreshPeserta(true, false);
+        }
+      } finally {
+        isPolling = false;
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        jalankanSilentPoll(true);
+      }
+    });
+
+    async function bootApp() {
+      const saved = loadSession();
+      if (saved && saved.role === 'admin' && saved.token) {
+        adminToken = saved.token;
+        adminTab = saved.tab || 'sudah';
+        try {
+          const res = await callAPI({ action: 'admin_data', token: adminToken, force: false });
+          if (res.success) {
+            adminData = res.data;
+            lastAdminSig = JSON.stringify(adminData);
+            lastFetchTime.admin = Date.now();
+            renderAdminAll();
+            showView('admin', true);
+            return;
+          }
+        } catch (e) {}
+        adminToken = null;
+        clearSession();
+      } else if (saved && saved.role === 'peserta' && saved.no !== undefined && saved.nama && saved.kelas && saved.last4) {
+        try {
+          const res = await callAPI({
+            action: 'refresh_peserta',
+            no: saved.no,
+            nama: saved.nama,
+            kelas: saved.kelas,
+            last4: saved.last4,
+            includeLog: true
+          });
+          if (res.success) {
+            setPesertaMasuk(res, saved.lastView || 'list', saved.selectedPerusahaan || '');
+            return;
+          }
+        } catch (e) {}
+        clearSession();
+      }
+
+      showView('login', true);
+      await loadInit(false);
+    }
+
+    document.addEventListener('DOMContentLoaded', bootApp);
   </script>
 </body>
 </html>
